@@ -272,11 +272,10 @@ export default class MarkdownEditor extends Component {
   }
 
   componentDidUpdate(_, prevState) {
-    const { onChange } = this.props;
     const { content } = this.state;
 
-    if (onChange && content !== prevState.content) {
-      onChange(content);
+    if (content !== prevState.content) {
+      this.props.onChange(content);
     }
   }
 
@@ -358,9 +357,11 @@ export default class MarkdownEditor extends Component {
 }
 
 MarkdownEditor.defaultProps = {
+  ariaLabel: "",
   content: "",
   elementId: "",
   elementName: "",
+  onChange: () => {},
   asMarkdown: false,
   asHTML: false,
   previewClass: "",
