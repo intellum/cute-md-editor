@@ -271,6 +271,15 @@ export default class MarkdownEditor extends Component {
     this.refs.textArea.addEventListener('paste', this.handlePaste.bind(this));
   }
 
+  componentDidUpdate(_, prevState) {
+    const { onChange } = this.props;
+    const { content } = this.state;
+
+    if (onChange && content !== prevState.content) {
+      onChange(content);
+    }
+  }
+
   componentWillUnmount() {
     this.refs.textArea.removeEventListener('keydown', this.handleKeyDown.bind(this));
     this.refs.textArea.removeEventListener('paste', this.handlePaste.bind(this));
@@ -328,6 +337,7 @@ export default class MarkdownEditor extends Component {
           onUploadComplete={(path, name, type) => this.handleFileUpload(path, name, type)}>
           {/* Always keeping this mounted so that undo/redo works with ctrl-z */}
           <textarea
+            aria-label={this.props.ariaLabel}
             hidden={asMarkdown}
             ref="textArea"
             className="react-md-textarea"
@@ -335,7 +345,9 @@ export default class MarkdownEditor extends Component {
             value={content} />
         </FileUpload>
         <textarea
+          aria-hidden={true}
           readOnly
+          tabIndex={-1}
           id={this.props.elementId}
           name={this.props.elementName}
           hidden={true}
@@ -358,7 +370,9 @@ MarkdownEditor.defaultProps = {
 };
 
 MarkdownEditor.propTypes = {
+  ariaLabel: PropTypes.string,
   content: PropTypes.string,
+  onChange: PropTypes.func,
   previewClass: PropTypes.string,
   markdownGuideUrl: PropTypes.string,
   showUploadMessage: PropTypes.bool,
